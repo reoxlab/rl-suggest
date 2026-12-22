@@ -23,12 +23,6 @@ Desde GitHub:
 npm install git+https://github.com/reoxlab/rl-suggest.git
 ```
 
-O desde Gitea (espejo privado; requiere autenticación):
-
-```sh
-npm install git+https://git.reoxlab.com/fpena/rl-suggest.git
-```
-
 ## Uso rápido
 
 Una sola llamada renderiza el buzón completo dentro del contenedor que elijas
@@ -136,15 +130,9 @@ para evitar cambios inesperados al reinstalar:
 ```
 
 Usa el transporte `git+https`, no el atajo `github:`: npm lo normaliza a
-`git+ssh` en el lockfile y el build de Docker en Skynet no tiene claves
+`git+ssh` en el lockfile y el build de Docker en local no tiene claves
 SSH (el `Dockerfile` lleva además `RUN apk add --no-cache git` antes de
 `npm install`/`npm ci`).
-
-> Nota: el commit de GitHub se publica por snapshot (Contents API), así
-> que su SHA difiere del commit git de Gitea (`main`/`dev`); ambos
-> árboles son idénticos byte a byte y el pin usa el SHA de GitHub. El
-> espejo Gitea (`fpena/rl-suggest`) es privado y requiere autenticación;
-> la vía pública es GitHub.
 
 v1.0.1: centrado del bloque, límite 500 con contador, CRLF en el cuerpo,
 orden de `onSend` y menores de revisión.
